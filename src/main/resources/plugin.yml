@@ -1,0 +1,17 @@
+name: essence
+version: '${version}'
+
+main: org.choice.essence.Essence
+api-version: '26.1.2'
+load: POSTWORLD
+
+commands:
+  essence:
+    description: Essence plugin commands
+    permission: essence.admin
+    usage: /<command> <help|reload|give|hitbox|altar>
+
+permissions:
+  essence.admin:
+    description: Allows using essence commands
+    default: op

@@ -1,0 +1,213 @@
+particles: true
+
+cooldowns:
+  red: 5
+  gold: 20
+  blue: 30
+  health_stimpack: 0
+
+red:
+  dash_speed: 2.5
+gold:
+  skill_duration: 10
+blue:
+  skill_duration: 15
+health_stimpack:
+  skill_duration: 6
+
+essences:
+  red:
+    cooldown: 5
+    dash_speed: 2.5
+    skill_duration: 0
+    passives:
+      - type: SPEED
+        amplifier: 1
+        duration: 4
+    penalties: []
+  gold:
+    cooldown: 20
+    skill_duration: 10
+    skill_effects:
+      - type: RESISTANCE
+        amplifier: 4
+      - type: SLOWNESS
+        amplifier: 0
+    passives:
+      - type: RESISTANCE
+        amplifier: 1
+        duration: 5
+    penalties:
+      - type: SLOWNESS
+        amplifier: 0
+        duration: 5
+  blue:
+    cooldown: 30
+    skill_duration: 15
+    skill_effects:
+      - type: SPEED
+        amplifier: 0
+      - type: STRENGTH
+        amplifier: 0
+      - type: RESISTANCE
+        amplifier: 0
+    passives:
+      - type: FIRE_RESISTANCE
+        amplifier: 0
+        duration: 5
+      - type: WATER_BREATHING
+        amplifier: 0
+        duration: 5
+    penalties:
+      - type: HUNGER
+        amplifier: 2
+        duration: 5
+  health_stimpack:
+    cooldown: 0
+    skill_duration: 6
+    consume_seconds: 2.0
+    skill_effects:
+      - type: INSTANT_HEALTH
+        amplifier: 0
+      - type: SATURATION
+        amplifier: 1
+      - type: REGENERATION
+        amplifier: 3
+    passives: []
+    penalties: []
+
+weapons:
+  lunaris:
+    cooldown: 0.5
+    range: 8.0
+    min_range: 1.5
+    cone_angle: 21
+    damage_multiplier: 1.75
+    dual_cooldown: 2.0
+    dual_range: 7.0
+    slash_cooldown: 3.0
+    slash_range: 6.0
+    guard_cooldown: 15.0
+    guard_duration: 8
+  card:
+    single_card_cooldown: 0.3
+    barrage_cooldown: 2.0
+    barrage_count: 5
+    vortex_cooldown: 6.0
+    vortex_radius: 5.0
+    vortex_duration: 1.5
+    buff_cooldown: 12.0
+    buff_duration: 8
+    card_damage: 4.0
+  warden_heart:
+    cooldown: 6.0
+    range: 20.0
+    damage: 20.0
+  warden_heart_staff:
+    beam_cooldown: 6.0
+    range: 25.0
+    beam_damage: 35.0
+    bless_cooldown: 25.0
+    bless_duration: 10
+    burst_cooldown: 8.0
+    burst_radius: 5.0
+    burst_damage: 15.0
+  wither_staff:
+    skull_cooldown: 2.0
+    skull_damage: 12.0
+    skull_speed: 1.8
+    slow_cooldown: 15.0
+    slow_radius: 8.0
+    slow_duration: 5
+    slow_amplifier: 3
+    summon_cooldown: 30.0
+    summon_count: 2
+    shadow_cooldown: 18.0
+    shadow_count: 12
+    shadow_damage: 6.0
+    shadow_range: 20.0
+    shadow_speed: 1.5
+  end_of_doom:
+    cooldown: 8.0
+    range: 25.0
+    damage: 24.0
+  doom_blade:
+    slash_cooldown: 0.5
+    slash_damage: 6.0
+    slash_range: 20.0
+    chain_cooldown: 2.5
+    chain_range: 5.0
+    chain_damage: 10.0
+    jump_beam_cooldown: 15.0
+    jump_beam_count: 16
+    jump_beam_damage: 8.0
+    jump_beam_range: 20.0
+    pull_cooldown: 10.0
+    pull_range: 15.0
+    pull_max_targets: 5
+    pull_damage: 6.0
+    execute_cooldown: 35.0
+    execute_range: 15.0
+  heart_crusher_sword:
+    slash_cooldown: 1.0
+    slash_range: 18.0
+    slash_damage: 12.0
+    pulse_cooldown: 5.0
+    pulse_radius: 6.0
+    pulse_damage: 14.0
+    rupture_cooldown: 10.0
+    rupture_range: 6.0
+    rupture_base_damage: 15.0
+    rupture_max_bonus: 25.0
+    armor_cooldown: 18.0
+    armor_duration: 8
+    echo_cooldown: 45.0
+    echo_range: 14.0
+    echo_damage: 45.0
+  wither_sword:
+    skull_cooldown: 3.0
+    skull_damage: 12.0
+    skull_speed: 1.8
+    soul_slice_cooldown: 0.8
+    soul_slice_range: 5.0
+    soul_slice_damage: 9.0
+    dark_rush_cooldown: 6.0
+    dark_rush_range: 6.0
+    dark_rush_damage: 10.0
+    fury_cooldown: 17.5
+    fury_duration: 8
+    fury_aura_radius: 5.0
+    fury_aura_damage: 3.0
+  end_of_doom_staff:
+    breath_cooldown: 1.5
+    breath_range: 15.0
+    breath_damage: 12.0
+    curse_cooldown: 7.5
+    curse_radius: 6.0
+    curse_wither_duration: 5
+    curse_slowness_amplifier: 1
+    enhanced_cooldown: 12.5
+    enhanced_range: 25.0
+    enhanced_damage: 28.0
+    enhanced_jump_height: 3.0
+    flight_cooldown: 25.0
+    flight_duration: 5
+    ultimate_cooldown: 60.0
+    ultimate_charge_time: 3
+    ultimate_range: 30.0
+    ultimate_damage: 55.0
+    ultimate_max_scale: 8.0
+  longinus_lance:
+    stab_cooldown: 1.0
+    stab_damage: 8.0
+    stab_range: 5.0
+    throw_cooldown: 5.0
+    throw_damage: 12.0
+    throw_range: 20.0
+    flash_cooldown: 10.0
+    flash_damage: 14.0
+    flash_radius: 6.0
+    awaken_cooldown: 40.0
+    awaken_damage: 30.0
+    awaken_radius: 8.0
+

@@ -640,6 +640,9 @@ class Essence : JavaPlugin() {
         fun legacy(s: String): Component =
             LegacyComponentSerializer.legacyAmpersand().deserialize(s)
 
+        fun actionBar(prefix: String, message: String): Component =
+            legacy("$prefix&7 | &f$message")
+
         private val corruptedKey by lazy { NamespacedKey(instance, "corrupted") }
 
         private fun hasModelKey(item: ItemStack, key: String): Boolean {

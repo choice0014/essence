@@ -1,7 +1,5 @@
 package org.choice.essence.essence
 
-import net.kyori.adventure.text.Component
-import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.entity.Player
 import org.bukkit.scheduler.BukkitRunnable
 import org.bukkit.scheduler.BukkitTask
@@ -50,20 +48,12 @@ object CooldownManager {
             var remaining = seconds
             override fun run() {
                 if (remaining <= 0) {
-                    player.sendActionBar(
-                        Component.text("✔ ", NamedTextColor.GREEN)
-                            .append(Component.text(skillName))
-                            .append(Component.text(" | 사용 가능!", NamedTextColor.GREEN))
-                    )
+                    player.sendActionBar(Essence.actionBar(type.prefixCode, "&a$skillName 사용 가능!"))
                     this.cancel()
                     tasks[uuid]?.remove(type)
                     return
                 }
-                player.sendActionBar(
-                    Component.text(skillName)
-                        .append(Component.text(" | 쿨타임 ", NamedTextColor.GRAY))
-                        .append(Component.text("${remaining}초", NamedTextColor.YELLOW))
-                )
+                player.sendActionBar(Essence.actionBar(type.prefixCode, "&7$skillName 쿨타임 &e${remaining}초"))
                 remaining--
             }
         }.runTaskTimer(Essence.instance, 0L, 20L)

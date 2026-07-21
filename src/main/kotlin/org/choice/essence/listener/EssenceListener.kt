@@ -9,6 +9,7 @@ import org.bukkit.Sound
 import org.bukkit.attribute.Attribute
 import org.bukkit.entity.EntityType
 import org.bukkit.entity.Interaction
+import org.bukkit.entity.ItemFrame
 import org.bukkit.entity.Item
 import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
@@ -87,7 +88,7 @@ class EssenceListener(private val plugin: Essence) : Listener {
         if (consumableType?.skill?.consumable == true) {
             val remaining = CooldownManager.remaining(player, consumableType)
             if (remaining > 0) {
-                player.sendActionBar(Essence.legacy("&c&l[${consumableType.prefixCode}] &f아직 쿨타임입니다! ${remaining}초"))
+                player.sendActionBar(Essence.actionBar(consumableType.prefixCode, "&c아직 쿨타임입니다! &e${remaining}초"))
                 event.isCancelled = true
                 return
             }
@@ -233,8 +234,12 @@ class EssenceListener(private val plugin: Essence) : Listener {
 
     @EventHandler
     fun onAltarInteract(event: PlayerInteractEntityEvent) {
-        val interaction = event.rightClicked as? Interaction ?: return
-        if (!AltarManager.isAltar(interaction)) return
+        val isAltar = when (val entity = event.rightClicked) {
+            is Interaction -> AltarManager.isAltar(entity)
+            is ItemFrame -> AltarManager.isAltar(entity)
+            else -> false
+        }
+        if (!isAltar) return
         event.isCancelled = true
         AltarGUI.open(event.player)
     }
@@ -418,7 +423,7 @@ class EssenceListener(private val plugin: Essence) : Listener {
             val expiry = backDashCooldowns[uuid]
             if (expiry != null && now < expiry) {
                 val remaining = (expiry - now) / 1000 + 1
-                player.sendActionBar(Essence.legacy("&c&l[후방 대쉬] &f아직 쿨타임입니다! ${remaining}초"))
+                player.sendActionBar(Essence.actionBar(leftClickEssence.prefixCode, "&c후방 대쉬 쿨타임입니다! &e${remaining}초"))
                 return
             }
             backDashCooldowns[uuid] = now + cdMs
@@ -436,6 +441,12 @@ class EssenceListener(private val plugin: Essence) : Listener {
         if (damagedInteraction != null && AltarManager.isAltar(damagedInteraction)) {
             event.isCancelled = true
             AltarManager.removeAltar(damagedInteraction)
+            return
+        }
+        val damagedItemFrame = event.entity as? ItemFrame
+        if (damagedItemFrame != null && AltarManager.isAltar(damagedItemFrame)) {
+            event.isCancelled = true
+            AltarManager.removeAltar(damagedItemFrame)
             return
         }
 

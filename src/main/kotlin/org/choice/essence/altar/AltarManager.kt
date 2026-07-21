@@ -108,10 +108,21 @@ object AltarManager {
         return true
     }
 
+    fun isAltar(itemFrame: ItemFrame): Boolean {
+        val data = altars[itemFrame.location.toBlockLocation()] ?: return false
+        return data.itemFrame.uniqueId == itemFrame.uniqueId
+    }
+
     fun removeAltar(interaction: Interaction?): Boolean {
-        val location = interaction?.location?.toBlockLocation()
-        if (location != null) {
-            val data = altars.remove(location)
+        return removeAltarAt(interaction?.location)
+    }
+
+    fun removeAltar(itemFrame: ItemFrame): Boolean = removeAltarAt(itemFrame.location)
+
+    private fun removeAltarAt(location: Location?): Boolean {
+        val locationKey = location?.toBlockLocation()
+        if (locationKey != null) {
+            val data = altars.remove(locationKey)
             if (data != null) {
                 val dropLoc = data.interaction.location.add(0.5, 0.5, 0.5)
                 data.interaction.world.dropItemNaturally(dropLoc, altarItem)

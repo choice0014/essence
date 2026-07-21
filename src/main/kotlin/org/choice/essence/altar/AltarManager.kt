@@ -136,6 +136,14 @@ object AltarManager {
 
     fun cleanup() {
         altars.values.forEach { data ->
+            val dropLocation = when {
+                data.interaction.isValid -> data.interaction.location.add(0.5, 0.5, 0.5)
+                data.itemFrame.isValid -> data.itemFrame.location
+                else -> null
+            }
+            if (dropLocation != null) {
+                dropLocation.world.dropItemNaturally(dropLocation, altarItem)
+            }
             if (data.interaction.isValid) data.interaction.remove()
             if (data.itemFrame.isValid) data.itemFrame.remove()
         }

@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap
 object CooldownManager {
     private val cooldowns = ConcurrentHashMap<UUID, MutableMap<EssenceType, Long>>()
     private val tasks = ConcurrentHashMap<UUID, MutableMap<EssenceType, BukkitTask>>()
-    private val noFallDamage = mutableSetOf<UUID>()
+    private val noFallDamage = ConcurrentHashMap.newKeySet<UUID>()
 
     fun isOnCooldown(player: Player, type: EssenceType): Boolean {
         val now = System.currentTimeMillis()

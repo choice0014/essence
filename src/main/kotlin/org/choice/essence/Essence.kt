@@ -123,7 +123,7 @@ class Essence : JavaPlugin() {
 
         PassiveTask().runTaskTimer(this, 60L, 60L)
         dragonEggTask = DragonEggShardTask()
-        dragonEggTask!!.runTaskTimer(this, 1200L, 1200L)
+        dragonEggTask!!.runTaskTimer(this, 1L, 1L)
 
         val voidOrbRecipe = ShapedRecipe(NamespacedKey(this, "void_orb"), createVoidOrbItem())
         voidOrbRecipe.shape(

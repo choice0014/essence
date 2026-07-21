@@ -613,7 +613,7 @@ class EssenceListener(private val plugin: Essence) : Listener {
     fun onPlayerMove(event: PlayerMoveEvent) {
         val player = event.player
         if (!HermesBoots.hasBoots(player)) return
-        if (player.location.y <= player.location.block.y && !player.allowFlight) {
+        if (player.isOnGround && !player.allowFlight) {
             player.allowFlight = true
         }
     }
@@ -685,17 +685,7 @@ class EssenceListener(private val plugin: Essence) : Listener {
     @EventHandler
     fun onChunkLoad(event: ChunkLoadEvent) {
         if (event.isNewChunk) return
-        val chunk = event.chunk
-        for (x in 0..15) {
-            for (z in 0..15) {
-                for (y in chunk.world.minHeight until chunk.world.maxHeight) {
-                    val block = chunk.getBlock(x, y, z)
-                    if (block.type == Material.DRAGON_EGG) {
-                        plugin.dragonEggTask?.track(block.location)
-                    }
-                }
-            }
-        }
+        plugin.dragonEggTask?.scanChunk(event.chunk)
     }
 
     @EventHandler

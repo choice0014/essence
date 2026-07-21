@@ -107,6 +107,7 @@ object AltarGUI : Listener {
 
     private fun calculateResult(inv: Inventory) {
         val baseItem = inv.getItem(SLOT_ESSENCE) ?: run { inv.setItem(SLOT_RESULT, null); return }
+        if (baseItem.amount != 1) { inv.setItem(SLOT_RESULT, null); return }
         val modelKey = getModelKey(baseItem) ?: run { inv.setItem(SLOT_RESULT, null); return }
         val voidOrbItem = inv.getItem(SLOT_VOID_ORB)
         if (!isVoidOrb(voidOrbItem)) { inv.setItem(SLOT_RESULT, null); return }
@@ -115,7 +116,7 @@ object AltarGUI : Listener {
         val recipe = recipes.find { it.baseModelKey == modelKey && materialItem.type == it.material }
         if (recipe == null) { inv.setItem(SLOT_RESULT, null); return }
 
-        val result = recipe.createResult(baseItem)
+        val result = recipe.createResult(baseItem).also { it.amount = 1 }
         inv.setItem(SLOT_RESULT, result)
     }
 

@@ -589,6 +589,7 @@ class EssenceListener(private val plugin: Essence) : Listener {
     @EventHandler
     fun onJoin(event: PlayerJoinEvent) {
         val player = event.player
+        EssenceType.refreshInventory(player)
         EssenceType.entries.filter { it.hasRecipe }.forEach { type ->
             player.discoverRecipe(NamespacedKey(plugin, type.recipeKey))
         }

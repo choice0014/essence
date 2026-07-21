@@ -401,6 +401,9 @@ enum class EssenceType(
             DataComponentTypes.CUSTOM_MODEL_DATA,
             CustomModelData.customModelData().addString(modelDataKey).build(),
         )
+        if (name.endsWith("_CORRUPTED")) {
+            Essence.markCorrupted(item)
+        }
         if (this == EssenceType.HEALTH_STIMPACK) {
             item.setData(
                 DataComponentTypes.CONSUMABLE,
@@ -455,6 +458,20 @@ enum class EssenceType(
 
         fun fromPlayer(player: org.bukkit.entity.Player): EssenceType? {
             return fromItem(player.inventory.itemInMainHand)
+        }
+
+        fun refreshInventory(player: org.bukkit.entity.Player) {
+            player.inventory.contents.forEachIndexed { slot, item ->
+                val type = fromItem(item) ?: return@forEachIndexed
+                val currentItem = item ?: return@forEachIndexed
+                val refreshed = type.createItem().also { result ->
+                    result.amount = currentItem.amount
+                    currentItem.enchantments.forEach { (enchantment, level) ->
+                        result.addUnsafeEnchantment(enchantment, level)
+                    }
+                }
+                player.inventory.setItem(slot, refreshed)
+            }
         }
     }
 }

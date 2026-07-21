@@ -158,6 +158,7 @@ class Essence : JavaPlugin() {
         when (args[0].lowercase()) {
             "reload" -> {
                 ConfigManager.reload()
+                Bukkit.getOnlinePlayers().forEach { EssenceType.refreshInventory(it) }
                 sender.sendMessage(legacy("&aConfig reloaded."))
                 return true
             }
@@ -652,6 +653,22 @@ class Essence : JavaPlugin() {
         }
 
         fun createCorruptedItem(base: ItemStack): ItemStack {
+            val essenceType = EssenceType.fromItem(base)
+            if (essenceType == EssenceType.RED || essenceType == EssenceType.GOLD || essenceType == EssenceType.BLUE) {
+                val corruptedType = when (essenceType) {
+                    EssenceType.RED -> EssenceType.RED_CORRUPTED
+                    EssenceType.GOLD -> EssenceType.GOLD_CORRUPTED
+                    EssenceType.BLUE -> EssenceType.BLUE_CORRUPTED
+                    else -> error("Unsupported essence type")
+                }
+                return corruptedType.createItem().also { result ->
+                    result.amount = base.amount
+                    base.enchantments.forEach { (enchantment, level) ->
+                        result.addUnsafeEnchantment(enchantment, level)
+                    }
+                }
+            }
+
             val result = base.clone()
             val corruptionLore: List<String> = when {
                 hasModelKey(base, "red_crystal") -> listOf(
@@ -720,6 +737,13 @@ class Essence : JavaPlugin() {
                 meta.persistentDataContainer.set(corruptedKey, PersistentDataType.BYTE, 1)
             }
             return EnchantEffect.makeEnchantable(result)
+        }
+
+        fun markCorrupted(item: ItemStack): ItemStack {
+            item.editMeta { meta ->
+                meta.persistentDataContainer.set(corruptedKey, PersistentDataType.BYTE, 1)
+            }
+            return item
         }
 
         fun isCorrupted(item: ItemStack): Boolean {
